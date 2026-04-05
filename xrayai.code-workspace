@@ -1,0 +1,16 @@
+{
+  "folders": [
+    { "name": "🩻 XrayAI (Root)", "path": "." },
+    { "name": "⚙️  Backend (Node.js)", "path": "./backend" },
+    { "name": "🎨 Frontend (React)", "path": "./frontend" }
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "tailwindCSS.includeLanguages": { "javascriptreact": "javascriptreact" },
+    "files.exclude": { "**/node_modules": true, "**/dist": true, "**/logs": true }
+  },
+  "extensions": {
+    "recommendations": ["esbenp.prettier-vscode", "dbaeumer.vscode-eslint", "bradlc.vscode-tailwindcss", "mongodb.mongodb-vscode"]
+  }
+}
