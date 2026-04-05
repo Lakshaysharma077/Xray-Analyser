@@ -49,7 +49,7 @@ export default function Profile() {
         <form onSubmit={handleProfile} className="space-y-4">
           <div><label className="label">Full Name</label><input className="input" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} /></div>
           <div><label className="label">Phone</label><input className="input" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} placeholder="+91 99999 99999" /></div>
-          <div><label className="label">Email</label><input className="input" value={user?.email} disabled className="input opacity-50 cursor-not-allowed" /></div>
+          <div><label className="label">Email</label><input value={user?.email} disabled className="input opacity-50 cursor-not-allowed" /></div>
           <button type="submit" disabled={saving} className="btn-primary">{saving ? 'Saving...' : 'Save Changes'}</button>
         </form>
       </div>

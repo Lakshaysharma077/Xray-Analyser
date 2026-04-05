@@ -1,8 +1,50 @@
 const XrayReport = require('../models/XrayReport');
 const Notification = require('../models/Notification');
 const path = require('path');
+const fs = require('fs');
+const axios = require('axios');
+const FormData = require('form-data');
+const logger = require('../utils/logger');
 
-// Simulate AI analysis (replace with real Python ML model call in production)
+// URL for the Python ML microservice
+const ML_SERVICE_URL = process.env.ML_SERVICE_URL || 'http://localhost:5001';
+
+/**
+ * Call the Python Flask ML service with the uploaded image.
+ * Returns the prediction object or throws on failure.
+ */
+const callPythonML = async (imagePath) => {
+  const absPath = path.resolve(imagePath);
+  const form = new FormData();
+  form.append('image', fs.createReadStream(absPath), path.basename(absPath));
+
+  const response = await axios.post(`${ML_SERVICE_URL}/predict`, form, {
+    headers: form.getHeaders(),
+    timeout: 60000, // 60-second timeout for model inference
+  });
+
+  const d = response.data;
+  // Map Python service response → internal format
+  const regions = d.disease !== 'Normal' ? [
+    { x: 120, y: 100, width: 100, height: 80, label: d.disease, confidence: d.confidence },
+  ] : [];
+
+  return {
+    disease: d.disease,
+    confidence: d.confidence,
+    severity: d.severity,
+    findings: d.findings || [],
+    recommendations: d.recommendations || [],
+    infectedRegions: regions,
+    heatmap: d.heatmap || null,
+    processingTime: d.processing_time || 1000,
+    source: 'ml_model',
+  };
+};
+
+/**
+ * Fallback simulated analysis — used when the ML service is unavailable.
+ */
 const simulateAIAnalysis = (bodyPart) => {
   const diseases = {
     chest: [
@@ -27,12 +69,11 @@ const simulateAIAnalysis = (bodyPart) => {
 
   const options = diseases[bodyPart] || diseases.chest;
   const result = options[Math.floor(Math.random() * options.length)];
-
   const regions = result.disease !== 'Normal' ? [
-    { x: 120 + Math.random() * 80, y: 100 + Math.random() * 80, width: 80 + Math.random() * 40, height: 60 + Math.random() * 30, label: result.disease, confidence: result.confidence }
+    { x: 120 + Math.random() * 80, y: 100 + Math.random() * 80, width: 80 + Math.random() * 40, height: 60 + Math.random() * 30, label: result.disease, confidence: result.confidence },
   ] : [];
 
-  return { ...result, infectedRegions: regions, processingTime: 800 + Math.floor(Math.random() * 1200) };
+  return { ...result, infectedRegions: regions, processingTime: 800 + Math.floor(Math.random() * 1200), source: 'simulation' };
 };
 
 exports.uploadAndAnalyze = async (req, res, next) => {
@@ -51,10 +92,24 @@ exports.uploadAndAnalyze = async (req, res, next) => {
       status: 'processing',
     });
 
-    // Simulate AI processing delay (in production: call Python API)
-    setTimeout(async () => {
+    // Run AI analysis asynchronously (non-blocking response already sent)
+    setImmediate(async () => {
       try {
-        const analysis = simulateAIAnalysis(bodyPart);
+        let analysis;
+        const localImagePath = path.join(process.cwd(), 'uploads', req.file.filename);
+
+        try {
+          // ✅ Try real Python ML service first
+          logger.info(`Calling Python ML for image: ${localImagePath}`);
+          analysis = await callPythonML(localImagePath);
+          logger.info(`ML service prediction: ${analysis.disease} (${analysis.confidence}%)`);
+        } catch (mlErr) {
+          // ⚠️  ML service unavailable — fall back to simulation
+          logger.error(`ML service error: ${mlErr.message}`);
+          if (mlErr.response) logger.error(`ML API response: ${JSON.stringify(mlErr.response.data)}`);
+          analysis = simulateAIAnalysis(bodyPart);
+        }
+
         await XrayReport.findByIdAndUpdate(report._id, {
           status: 'completed',
           processedImage: imageUrl,
@@ -65,6 +120,8 @@ exports.uploadAndAnalyze = async (req, res, next) => {
             findings: analysis.findings,
             recommendations: analysis.recommendations,
             infectedRegions: analysis.infectedRegions,
+            heatmap: analysis.heatmap || null,
+            source: analysis.source || 'simulation',
           },
           processingTime: analysis.processingTime,
         });
@@ -78,9 +135,10 @@ exports.uploadAndAnalyze = async (req, res, next) => {
           link: `/reports/${report._id}`,
         });
       } catch (err) {
+        logger.error(`Analysis pipeline failed: ${err.message}`);
         await XrayReport.findByIdAndUpdate(report._id, { status: 'failed' });
       }
-    }, 3000);
+    });
 
     res.status(201).json({
       success: true,

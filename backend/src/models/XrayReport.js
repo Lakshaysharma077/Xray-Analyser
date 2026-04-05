@@ -15,7 +15,9 @@ const xrayReportSchema = new mongoose.Schema({
     recommendations: [String],
     infectedRegions: [{
       x: Number, y: Number, width: Number, height: Number, label: String, confidence: Number
-    }]
+    }],
+    heatmap: { type: String },        // base64 Grad-CAM overlay from Python ML service
+    source: { type: String, default: 'simulation' },  // 'ml_model' | 'simulation'
   },
   aiModel: { type: String, default: 'XrayAI-v2.1' },
   processingTime: Number,

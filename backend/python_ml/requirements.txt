@@ -1,0 +1,14 @@
+# Python ML Service — Requirements
+# Install with: pip install -r requirements.txt
+
+flask==3.0.3
+flask-cors==4.0.1
+
+# Deep Learning
+torch==2.2.2
+torchvision==0.17.2
+
+# Image processing
+Pillow==10.3.0
+opencv-python-headless==4.9.0.80
+numpy==1.26.4
