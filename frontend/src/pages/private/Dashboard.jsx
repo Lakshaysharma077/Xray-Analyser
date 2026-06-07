@@ -156,7 +156,7 @@ export default function Dashboard() {
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0" style={{ background:'rgba(20,217,196,0.08)',border:'1px solid rgba(20,217,196,0.15)' }}>🫁</div>
                     {/* Info */}
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold capitalize" style={{ color:'rgba(255,255,255,0.85)' }}>{r.bodyPart} X-ray</p>
+                      <p className="text-sm font-semibold" style={{ color:'rgba(255,255,255,0.85)' }}>Chest X-ray</p>
                       <p className="text-xs" style={{ color:'rgba(255,255,255,0.35)' }}>
                         {r.prediction?.disease || 'Analyzing...'}{r.prediction?.confidence ? ` — ${r.prediction.confidence}% confidence` : ''}
                       </p>
@@ -196,7 +196,7 @@ export default function Dashboard() {
                   <div className="w-2.5 h-2.5 rounded-full bg-teal-400" style={{ boxShadow:'0 0 8px rgba(20,217,196,0.8)',animation:'pulse 2s infinite' }} />
                   <span className="text-sm font-semibold" style={{ color:'rgba(255,255,255,0.85)' }}>Online & Processing</span>
                 </div>
-                {[['Model Version', 'XrayAI v2.1'], ['Accuracy', '94.3%'], ['Avg. Speed', '~3 seconds']].map(([k,v]) => (
+                {[['Model', 'DenseNet-121 + Grad-CAM'], ['Classes', 'COVID-19, Pneumonia, Opacity, Normal'], ['Speed', '~3 seconds']].map(([k,v]) => (
                   <div key={k} className="flex justify-between py-1.5" style={{ borderBottom:'1px solid rgba(255,255,255,0.05)' }}>
                     <span className="text-xs" style={{ color:'rgba(255,255,255,0.35)' }}>{k}</span>
                     <span className="text-xs font-semibold" style={{ color:'rgba(255,255,255,0.75)' }}>{v}</span>

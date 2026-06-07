@@ -52,7 +52,7 @@ export default function About() {
             </div>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { v: '94.3%', l: 'Detection Accuracy' },
+                { v: '4', l: 'Disease Classes' },
                 { v: '< 3s', l: 'Analysis Speed' },
                 { v: '12K+', l: 'Training Images' },
                 { v: '8+', l: 'Disease Types' },

@@ -52,13 +52,13 @@ export default function Login() {
             <span className="text-gradient">For Everyone</span>
           </h1>
           <p className="text-lg mb-10 leading-relaxed" style={{ color:'rgba(255,255,255,0.45)' }}>
-            Upload X-rays. Get AI-powered disease detection with 94.3% accuracy in under 3 seconds.
+            Upload chest X-rays. Get AI-powered detection of COVID-19, Pneumonia, Lung Opacity, and Normal in under 3 seconds.
           </p>
 
           {/* Trust indicators */}
           <div className="space-y-4">
             {[
-              { icon:'🎯', label:'94.3% Detection Accuracy' },
+              { icon:'🎯', label:'4-Class Detection + Grad-CAM' },
               { icon:'⚡', label:'Results in under 3 seconds' },
               { icon:'🔒', label:'AES-256 encrypted & HIPAA compliant' },
             ].map(i => (

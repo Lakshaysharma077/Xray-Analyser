@@ -5,3 +5,12 @@ logs/
 uploads/
 *.log
 .DS_Store
+
+# Python
+**/__pycache__/
+**/*.pyc
+
+# ML Dataset and temp files
+backend/python_ml/dataset/
+backend/python_ml/_kaggle_temp/
+backend/python_ml/*.png

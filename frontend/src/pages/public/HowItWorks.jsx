@@ -1,11 +1,11 @@
 import { SectionHeader } from '../../components/UI/index';
 
 const steps = [
-  { n: '01', icon: '📤', title: 'Upload X-ray Image', desc: 'User uploads a JPEG or PNG X-ray image through the secure upload portal. Supported body parts: Chest, Hand, Knee, Spine, Skull, Shoulder.', detail: 'Max file size: 10MB • Formats: JPEG, PNG, WebP' },
+  { n: '01', icon: '📤', title: 'Upload Chest X-ray Image', desc: 'User uploads a JPEG or PNG chest X-ray image through the secure upload portal. The AI specializes in detecting COVID-19, Pneumonia, Lung Opacity, and Normal patterns.', detail: 'Max file size: 10MB • Formats: JPEG, PNG, WebP' },
   { n: '02', icon: '🔐', title: 'Secure Transmission', desc: 'Image is encrypted using TLS 1.3 and securely transmitted to our backend servers. Your data is never shared with third parties.', detail: 'AES-256 encryption • Zero-knowledge storage' },
-  { n: '03', icon: '🤖', title: 'AI Image Processing', desc: 'Our Python ML model pre-processes the image: normalization, contrast enhancement, and noise reduction for optimal analysis.', detail: 'OpenCV preprocessing • 512×512 resolution' },
-  { n: '04', icon: '🧠', title: 'Deep Learning Analysis', desc: 'A Convolutional Neural Network (CNN) analyzes the processed image across multiple layers to detect abnormal patterns.', detail: 'ResNet-50 architecture • Trained on 12K images' },
-  { n: '05', icon: '🎯', title: 'Disease Detection', desc: 'The AI identifies disease type, calculates confidence score, and determines severity level (Normal / Mild / Moderate / Severe).', detail: '94.3% accuracy • 8+ disease categories' },
+  { n: '03', icon: '🤖', title: 'AI Image Processing', desc: 'Our Python ML model pre-processes the image: normalization, contrast enhancement, and noise reduction for optimal analysis.', detail: 'OpenCV preprocessing • 224×224 resolution' },
+  { n: '04', icon: '🧠', title: 'Deep Learning Analysis', desc: 'A Convolutional Neural Network (CNN) analyzes the processed image across multiple layers to detect abnormal patterns.', detail: 'DenseNet-121 architecture • Trained on 21K images' },
+  { n: '05', icon: '🎯', title: 'Disease Detection', desc: 'The AI classifies the X-ray into COVID-19, Pneumonia, Lung Opacity, or Normal with per-class confidence scores and severity levels.', detail: '4 disease categories • Grad-CAM highlighting' },
   { n: '06', icon: '🔴', title: 'Region Highlighting', desc: 'Infected or abnormal regions are highlighted with bounding boxes directly on the X-ray image for clear visualization.', detail: 'Grad-CAM visualization • Bounding box overlay' },
   { n: '07', icon: '📋', title: 'Report Generation', desc: 'A comprehensive report is auto-generated with findings, recommendations, confidence scores, and suggested next steps.', detail: 'PDF export • Downloadable report' },
   { n: '08', icon: '💾', title: 'Secure Storage', desc: 'Report is saved to the user\'s encrypted account history for future reference and doctor consultation.', detail: 'Permanent storage • Access anytime' },

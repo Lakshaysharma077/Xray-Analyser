@@ -67,8 +67,10 @@ export default function AdminPanel() {
                         <tr key={r._id} className="border-t border-white/[0.04]">
                           <td className="px-3 py-3 font-mono text-xs text-teal-400">{r.reportId}</td>
                           <td className="px-3 py-3 text-sm text-slate-300">{r.user?.name}</td>
-                          <td className="px-3 py-3 text-sm text-slate-400 capitalize">{r.bodyPart}</td>
-                          <td className="px-3 py-3 text-sm text-slate-300">{r.prediction?.disease || '—'}</td>
+                          <td className="px-3 py-3 text-sm text-slate-400">Chest</td>
+                          <td className="px-3 py-3 text-sm text-slate-300">
+                            {r.status === 'failed' ? <span className="text-red-400">Rejected</span> : (r.prediction?.disease || '—')}
+                          </td>
                           <td className="px-3 py-3 text-xs text-slate-500">{format(new Date(r.createdAt), 'MMM d')}</td>
                         </tr>
                       ))}

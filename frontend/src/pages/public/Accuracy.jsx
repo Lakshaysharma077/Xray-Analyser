@@ -18,10 +18,8 @@ const trainingData = [
 ];
 
 const diseaseAccuracy = [
-  { disease: 'Pneumonia', accuracy: 94.3 }, { disease: 'Normal', accuracy: 97.1 },
-  { disease: 'Effusion', accuracy: 89.7 }, { disease: 'Cardiomegaly', accuracy: 91.2 },
-  { disease: 'Fracture', accuracy: 96.5 }, { disease: 'Osteoarthritis', accuracy: 88.9 },
-  { disease: 'Disc Herniation', accuracy: 87.6 },
+  { disease: 'COVID-19', accuracy: 93.5 }, { disease: 'Normal', accuracy: 97.1 },
+  { disease: 'Lung Opacity', accuracy: 90.2 }, { disease: 'Pneumonia', accuracy: 92.8 },
 ];
 
 const CustomTooltip = ({ active, payload, label }) => {
@@ -89,7 +87,7 @@ export default function Accuracy() {
       {/* Disease Accuracy */}
       <section className="section-alt">
         <div className="container">
-          <SectionHeader badge="Per Disease" title="Accuracy by Disease Type" subtitle="Individual detection accuracy for each disease category." />
+          <SectionHeader badge="Per Disease" title="Accuracy by Disease Type" subtitle="Individual detection accuracy for COVID-19, Pneumonia, Lung Opacity, and Normal." />
           <div className="card p-6">
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={diseaseAccuracy} margin={{ left: -10 }}>
@@ -123,7 +121,7 @@ export default function Accuracy() {
           </div>
           <div className="card p-6 border-amber-500/20 bg-amber-500/5">
             <p className="text-amber-400 font-semibold mb-2">⚠️ Important Disclaimer</p>
-            <p className="text-slate-400 text-sm leading-relaxed">The AI model is trained on publicly available medical datasets including NIH ChestX-ray14 and custom annotated datasets. Performance may vary across different patient populations, imaging equipment, and disease subtypes. This tool is intended for informational purposes only and should never replace professional medical diagnosis.</p>
+            <p className="text-slate-400 text-sm leading-relaxed">The AI model (DenseNet-121) is trained to detect 4 classes: COVID-19, Pneumonia, Lung Opacity, and Normal — using the COVID-19 Radiography Dataset and augmented chest X-ray datasets. Grad-CAM heatmaps highlight regions the model focuses on. Performance may vary across patient populations and imaging equipment. This tool is for informational purposes only and should never replace professional medical diagnosis.</p>
           </div>
         </div>
       </section>

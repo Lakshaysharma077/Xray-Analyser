@@ -6,7 +6,8 @@ const xrayReportSchema = new mongoose.Schema({
   originalImage: { type: String, required: true },
   processedImage: { type: String },
   status: { type: String, enum: ['processing', 'completed', 'failed'], default: 'processing' },
-  bodyPart: { type: String, enum: ['chest', 'hand', 'leg', 'spine', 'skull', 'knee', 'shoulder', 'other'], default: 'chest' },
+  failureReason: { type: String },
+  bodyPart: { type: String, enum: ['chest'], default: 'chest' },
   prediction: {
     disease: { type: String },
     confidence: { type: Number, min: 0, max: 100 },
@@ -16,8 +17,9 @@ const xrayReportSchema = new mongoose.Schema({
     infectedRegions: [{
       x: Number, y: Number, width: Number, height: Number, label: String, confidence: Number
     }],
-    heatmap: { type: String },        // base64 Grad-CAM overlay from Python ML service
-    source: { type: String, default: 'simulation' },  // 'ml_model' | 'simulation'
+    heatmap: { type: String },            // base64 Grad-CAM overlay from Python ML service
+    allScores: { type: Map, of: Number }, // per-class confidence: { "COVID-19": 82.3, "Normal": 10.1, ... }
+    source: { type: String, default: 'ml_model' },
   },
   aiModel: { type: String, default: 'XrayAI-v2.1' },
   processingTime: Number,

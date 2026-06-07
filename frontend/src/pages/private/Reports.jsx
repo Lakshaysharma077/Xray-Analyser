@@ -10,7 +10,7 @@ export default function Reports() {
   const [pagination, setPagination] = useState({});
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
-  const [filter, setFilter] = useState({ status: '', bodyPart: '' });
+  const [filter, setFilter] = useState({ status: '' });
 
   const fetch = async () => {
     setLoading(true);
@@ -51,10 +51,7 @@ export default function Reports() {
           <option value="processing">Processing</option>
           <option value="failed">Failed</option>
         </select>
-        <select className="input w-36 text-sm py-2 capitalize" value={filter.bodyPart} onChange={e => setFilter({ ...filter, bodyPart: e.target.value })}>
-          <option value="">All Parts</option>
-          {['chest', 'hand', 'knee', 'spine', 'skull', 'shoulder'].map(p => <option key={p} value={p} className="capitalize">{p}</option>)}
-        </select>
+
       </div>
 
       {/* Report Cards */}
@@ -69,11 +66,14 @@ export default function Reports() {
                   <div className="w-12 h-12 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-2xl flex-shrink-0">🫁</div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap mb-1">
-                      <p className="font-semibold text-white capitalize">{r.bodyPart} X-ray</p>
+                      <p className="font-semibold text-white">Chest X-ray</p>
                       <span className="font-mono text-xs text-teal-500 bg-teal-500/10 px-2 py-0.5 rounded">{r.reportId}</span>
                     </div>
                     <div className="flex items-center gap-2 flex-wrap">
                       <StatusBadge status={r.status} />
+                      {r.status === 'failed' && r.failureReason && (
+                        <span className="text-[10px] text-red-400 italic truncate max-w-[200px]" title={r.failureReason}>{r.failureReason}</span>
+                      )}
                       {r.prediction?.severity && <SeverityBadge severity={r.prediction.severity} />}
                       {r.prediction?.disease && <span className="text-xs text-slate-400">{r.prediction.disease}</span>}
                       {r.prediction?.confidence && <span className="text-xs text-slate-500">{r.prediction.confidence}% confidence</span>}

@@ -3,12 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { xrayAPI } from '../../utils/api';
 import toast from 'react-hot-toast';
 
-const bodyParts = ['chest', 'hand', 'knee', 'spine', 'skull', 'shoulder', 'other'];
-
 export default function UploadXray() {
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(null);
-  const [bodyPart, setBodyPart] = useState('chest');
   const [notes, setNotes] = useState('');
   const [progress, setProgress] = useState(0);
   const [uploading, setUploading] = useState(false);
@@ -40,10 +37,10 @@ export default function UploadXray() {
     try {
       const fd = new FormData();
       fd.append('xray', file);
-      fd.append('bodyPart', bodyPart);
+      fd.append('bodyPart', 'chest');
       fd.append('patientNotes', notes);
       const { data } = await xrayAPI.upload(fd, setProgress);
-      toast.success('X-ray uploaded! Analysis in progress...');
+      toast.success('X-ray uploaded! AI analysis in progress...');
       navigate(`/reports/${data.data.reportId}`);
     } catch (err) {
       toast.error(err.response?.data?.message || 'Upload failed. Try again.');
@@ -56,8 +53,8 @@ export default function UploadXray() {
   return (
     <div className="max-w-3xl space-y-6 animate-slide-up">
       <div>
-        <h1 className="text-2xl font-bold text-white font-display">Upload X-ray</h1>
-        <p className="text-slate-500 text-sm mt-1">Upload a medical X-ray image to receive instant AI-powered analysis.</p>
+        <h1 className="text-2xl font-bold text-white font-display">Upload Chest X-ray</h1>
+        <p className="text-slate-500 text-sm mt-1">Upload a chest X-ray image for AI-powered detection of <span className="text-teal-400 font-medium">COVID-19</span>, <span className="text-amber-400 font-medium">Pneumonia</span>, <span className="text-purple-400 font-medium">Lung Opacity</span>, or <span className="text-green-400 font-medium">Normal</span> classification.</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
@@ -92,7 +89,7 @@ export default function UploadXray() {
           ) : (
             <div className="p-16 text-center">
               <div className="text-5xl mb-4">🫁</div>
-              <p className="text-white font-semibold mb-1">Drop your X-ray here</p>
+              <p className="text-white font-semibold mb-1">Drop your chest X-ray here</p>
               <p className="text-slate-500 text-sm mb-4">or click to browse files</p>
               <div className="flex flex-wrap justify-center gap-2">
                 {['JPEG', 'PNG', 'WebP', 'Max 10MB'].map(t => <span key={t} className="badge-gray text-xs">{t}</span>)}
@@ -101,17 +98,19 @@ export default function UploadXray() {
           )}
         </div>
 
-        {/* Body Part Selection */}
-        <div>
-          <label className="label">Body Part *</label>
-          <div className="grid grid-cols-4 gap-2">
-            {bodyParts.map(p => (
-              <button key={p} type="button" onClick={() => setBodyPart(p)}
-                className={`p-3 rounded-xl border text-sm font-medium capitalize transition-all ${bodyPart === p ? 'border-teal-500 bg-teal-500/10 text-teal-300' : 'border-white/10 text-slate-500 hover:border-teal-500/30 hover:text-slate-300'}`}>
-                {p}
-              </button>
-            ))}
-          </div>
+        {/* Detected Classes Info */}
+        <div className="grid grid-cols-4 gap-2">
+          {[
+            { label: 'COVID-19', color: 'text-red-400 border-red-500/30 bg-red-500/5', icon: '🦠' },
+            { label: 'Pneumonia', color: 'text-amber-400 border-amber-500/30 bg-amber-500/5', icon: '🫁' },
+            { label: 'Lung Opacity', color: 'text-purple-400 border-purple-500/30 bg-purple-500/5', icon: '💨' },
+            { label: 'Normal', color: 'text-green-400 border-green-500/30 bg-green-500/5', icon: '✅' },
+          ].map(c => (
+            <div key={c.label} className={`p-3 rounded-xl border text-center ${c.color}`}>
+              <div className="text-lg mb-1">{c.icon}</div>
+              <p className="text-xs font-semibold">{c.label}</p>
+            </div>
+          ))}
         </div>
 
         {/* Notes */}
@@ -124,7 +123,7 @@ export default function UploadXray() {
         {uploading && (
           <div>
             <div className="flex justify-between text-xs text-slate-400 mb-1.5">
-              <span>{progress < 100 ? 'Uploading...' : 'Processing...'}</span>
+              <span>{progress < 100 ? 'Uploading...' : 'AI Processing...'}</span>
               <span>{progress}%</span>
             </div>
             <div className="h-2 bg-white/5 rounded-full overflow-hidden">
@@ -145,7 +144,7 @@ export default function UploadXray() {
         {[
           { icon: '⚡', t: 'Fast', d: 'Results in ~3 seconds' },
           { icon: '🔒', t: 'Secure', d: 'AES-256 encrypted' },
-          { icon: '🎯', t: 'Accurate', d: '94.3% accuracy' },
+          { icon: '🎯', t: 'AI Powered', d: 'DenseNet-121 + Grad-CAM' },
         ].map(i => (
           <div key={i.t} className="card p-4 text-center">
             <div className="text-2xl mb-1">{i.icon}</div>

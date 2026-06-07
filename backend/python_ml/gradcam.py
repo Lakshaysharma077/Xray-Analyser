@@ -13,13 +13,13 @@ class GradCAM:
         self.gradients = None
         self.activations = None
         target_layer.register_forward_hook(self._save_activation)
-        target_layer.register_full_backward_hook(self._save_gradient)
+        target_layer.register_backward_hook(self._save_gradient)
 
     def _save_activation(self, module, input, output):
-        self.activations = output.detach()
+        self.activations = output.clone().detach()
 
     def _save_gradient(self, module, grad_input, grad_output):
-        self.gradients = grad_output[0].detach()
+        self.gradients = grad_output[0].clone().detach()
 
     # Aliases for compatibility with saved model hooks
     def save_activation(self, *args, **kwargs):
@@ -33,15 +33,15 @@ class GradCAM:
         self.model.zero_grad()
         one_hot = torch.zeros_like(output)
         one_hot[0][class_idx] = 1
-        output.backward(gradient=one_hot, retain_graph=True)
+        output.backward(gradient=one_hot)
 
         gradients = self.gradients
         activations = self.activations
         weights = torch.mean(gradients, dim=(2, 3))
 
-        cam = torch.zeros(activations.shape[2:])
+        cam = torch.zeros(activations.shape[2:]).to(activations.device)
         for i, w in enumerate(weights[0]):
-            cam += w * activations[0, i, :, :]
+            cam = cam + w * activations[0, i, :, :]
 
         cam = F.relu(cam)
         if cam.max() > 0:

@@ -41,9 +41,9 @@ export default function Contact() {
               <div>
                 <h2 className="text-xl font-bold text-white font-display mb-6">Contact Information</h2>
                 {[
-                  { icon: '📧', label: 'Email', value: 'support@xrayai.com' },
-                  { icon: '📞', label: 'Phone', value: '+91 (800) 123-4567' },
-                  { icon: '🏢', label: 'Office', value: 'Tech Park, Bangalore, India 560001' },
+                  { icon: '📧', label: 'Email', value: 'lakshaysharma866.com' },
+                  { icon: '📞', label: 'Phone', value: '+91 9896588732' },
+                  { icon: '🏢', label: 'Office', value: 'Kurukshetra,Haryana,India' },
                   { icon: '⏰', label: 'Hours', value: 'Mon–Fri, 9 AM – 6 PM IST' },
                 ].map(c => (
                   <div key={c.label} className="flex items-start gap-4 mb-5">
@@ -89,7 +89,7 @@ export default function Contact() {
                     <div className="grid grid-cols-2 gap-4">
                       <div>
                         <label className="label">Phone (Optional)</label>
-                        <input className="input" placeholder="+91 99999 99999" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} />
+                        <input className="input" placeholder="+91 999xx xxxxx" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} />
                       </div>
                       <div>
                         <label className="label">Subject *</label>
